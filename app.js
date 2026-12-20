@@ -94,7 +94,7 @@ function stamp(i){return Math.floor(i*18/60)+':'+String(i*18%60).padStart(2,'0')
 function film(i){
  const single=Number.isInteger(i)
  modal.classList.add('cinema')
- show(single?'Сцена '+(i+1)+' из 10':'Видеоурок · 03:00',single?quiz[i][0]:second?'Защита игрового профиля':'Ночная ловушка','<video controls playsinline preload="metadata" poster="assets/'+(second?'keys':'poster')+'.jpg" src="assets/'+(second?'keys-voice':'lesson-artyom')+'.mp4"></video><div class="film-footer"><span>'+(single?'Сцена с '+stamp(i):'10 сцен по 18 секунд')+'</span>'+btn(single?'back':'start',single?'К разбору':$('#start').textContent)+'</div>')
+ show(single?'Сцена '+(i+1)+' из 10':'Видеоурок · 03:00',single?quiz[i][0]:second?'Защита игрового профиля':'Ночная ловушка','<video controls playsinline preload="metadata" poster="'+(second?'keys':'poster')+'.jpg" src="'+(second?'keys-voice':'lesson-artyom')+'.mp4"></video><div class="film-footer"><span>'+(single?'Сцена с '+stamp(i):'10 сцен по 18 секунд')+'</span>'+btn(single?'back':'start',single?'К разбору':$('#start').textContent)+'</div>')
  const v=$('video')
  if(single){v.currentTime=i*18;v.ontimeupdate=()=>{if(v.currentTime>=(i+1)*18&&!v.paused){v.pause();v.ontimeupdate=null}}}
  v.play().catch(()=>{})
