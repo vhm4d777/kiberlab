@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e0d15">
+  <title>Фишинг · CyberLab</title>
+  <meta name="description" content="Короткий урок о фишинге. Проверьте себя на десяти примерах и разберите каждый ответ.">
+  <link rel="icon" href="assets/emblem.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="passwords.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <button class="square mobile" data-action="menu" aria-label="Открыть меню" aria-controls="panel" aria-expanded="false" data-icon="menu"></button>
+      <button class="brand" data-action="home" aria-label="CyberLab. Главная"><img width="36" height="40" src="assets/emblem.svg" alt=""><span>CYBER<b>LAB</b></span></button>
+    </div>
+    <nav aria-label="Основное меню" class="top-nav">
+      <button class="tab current" data-action="home" aria-current="page" data-icon="learn">Обучение</button>
+      <button class="tab" data-action="progress" data-icon="chart">Мой прогресс</button>
+    </nav>
+    <div class="account">
+      <button id="sound" class="square" data-action="sound" aria-label="Звук" aria-pressed="false"></button>
+      <span class="vline"></span>
+      <button class="user" data-action="user" aria-label="Профиль ученика" aria-haspopup="dialog">
+        <img src="assets/avatar.svg" width="36" height="36" alt="">
+        <span id="username">Ученик</span>
+        <span data-icon="down"></span>
+      </button>
+    </div>
+  </header>
+  <div id="shade" data-action="menu" hidden></div>
+  <aside id="panel" aria-label="Меню курса">
+    <div class="panel-label">
+      <h2 class="mono">Темы курса</h2>
+      <button class="square desktop" data-action="collapse" aria-label="Свернуть меню" title="Свернуть меню" data-icon="panel"></button>
+      <button class="square mobile" data-action="menu" aria-label="Закрыть меню" data-icon="x"></button>
+    </div>
+    <nav class="topics" aria-label="Темы курса">
+      <button class="topic active" data-action="first" aria-current="true" data-icon="fish" aria-label="Фишинг"><span>Фишинг</span></button>
+      <button class="topic" data-icon="key" data-action="second"><span>Пароли</span></button>
+      <div class="topic locked" data-icon="bug" aria-disabled="true" title="Тема пока недоступна"><span>Вирусы</span><i data-icon="lock"></i></div>
+      <div class="topic locked" data-icon="finger" aria-disabled="true" title="Тема пока недоступна"><span>Приватность</span><i data-icon="lock"></i></div>
+    </nav>
+    <div class="panel-bottom">
+      <button class="side-link mobile" data-action="progress" data-icon="chart">Мой прогресс</button>
+      <button class="side-link" data-action="help" aria-label="Помощь" data-icon="help"><span>Помощь</span></button>
+    </div>
+  </aside>
+  <main>
+    <div class="content">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-text">
+          <div class="meta"><span class="mono lesson"><span class="slashes" aria-hidden="true"></span>Тема 01</span><span class="dot"></span><span data-icon="clock">Видео · 3:00</span></div>
+          <h1 id="title">Фишинг</h1>
+          <p>Посмотрите, как Макс раскрыл обман в чате друзей, и&nbsp;ответьте на 10 вопросов по сюжету.</p>
+          <div class="actions">
+            <button class="primary" data-action="film" data-icon="play">Смотреть урок</button>
+            <button class="secondary" id="start" data-action="start" data-icon="learn">Начать тест</button>
+            <button class="secondary" data-action="theory" data-icon="book">Теория</button>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="questions" class="questions">
+        <div class="section-head">
+          <h2 id="questions">Вопросы</h2>
+          <div class="progress" aria-live="polite"><span id="completion">Пройдено <strong>0 из 10</strong></span><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div id="cards"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="window" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
